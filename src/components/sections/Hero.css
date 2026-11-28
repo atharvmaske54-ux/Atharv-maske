@@ -1,0 +1,286 @@
+/* ==========================================================================
+   HERO
+   The stage is a size container: every position and font size inside it
+   scales with the stage itself (cqw / cqh units), so the composition keeps
+   its proportions on any screen.
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  height: max(100svh, 38rem);
+  /* Page color (orange at the top). Using --bg means the hero melts
+     together with the About section, so there's never a visible edge. */
+  background: var(--bg);
+  color: var(--c-ivory);
+  overflow: clip;
+  isolation: isolate;
+}
+
+/* ---- Top bar ------------------------------------------------------------ */
+.hero__bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  padding-top: calc(env(safe-area-inset-top, 0px) + var(--space-m));
+  padding-bottom: var(--space-s);
+}
+
+.hero__brand {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1;
+  color: var(--c-black);
+  text-decoration: none;
+}
+
+.hero__nav {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.75rem);
+  list-style: none;
+  padding: 0;
+  font-size: var(--step--1);
+}
+
+.hero__nav a {
+  color: var(--c-black);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size var(--dur-base) var(--ease-out);
+}
+
+.hero__nav a:hover,
+.hero__nav a:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* ---- Stage -------------------------------------------------------------- */
+.hero__stage {
+  position: absolute;
+  inset: 0;
+  container-type: size;   /* needs a definite size, hence absolute + inset */
+}
+
+/* The sun: a warm ivory disc rising behind the lettering. */
+.hero__sun {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 10cqh;
+  width: min(36cqw, 60cqh);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: #eee1cb;
+}
+
+/* ---- Lettering ---------------------------------------------------------- */
+.hero__title {
+  position: absolute;
+  z-index: 2;
+  inset: 19cqh 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-display);
+  line-height: 0.8;
+  color: var(--c-ivory);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.hero__line {
+  display: flex;
+  align-items: flex-end;
+  white-space: nowrap;
+}
+
+.hero__line--lead {
+  font-size: min(9.5cqw, 16cqh);
+  align-self: flex-start;
+  margin-left: 13cqw;
+}
+
+.hero__line--main {
+  font-size: min(18.5cqw, 32cqh);
+  margin-top: -0.04em;
+}
+
+.warp__char {
+  display: inline-block;
+  /* Clip only the bottom edge, so letters rise up from their baseline
+     without cutting off the swashes that lean into neighbouring letters. */
+  clip-path: inset(-1em -0.6em 0 -0.6em);
+  padding: 0.12em 0.012em 0.04em;
+  margin-inline: -0.012em;
+  transform-origin: 50% 100%;
+  transform: translateY(var(--lift)) scaleY(var(--scale));
+}
+
+.warp__inner {
+  display: inline-block;
+  /* An orange outline separates letters from the sun behind them,
+     just like the cut-paper look of your reference. */
+  -webkit-text-stroke: 0.07em var(--c-orange);
+  paint-order: stroke fill;
+}
+
+/* ---- Starburst ---------------------------------------------------------- */
+.hero__star {
+  position: absolute;
+  z-index: 4;
+  right: 10cqw;
+  top: 12cqh;
+  width: min(12cqw, 22cqh);
+  aspect-ratio: 1;
+  color: var(--c-black);
+}
+
+.hero__star-spin {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- You ---------------------------------------------------------------- */
+.hero__portrait {
+  position: absolute;
+  z-index: 3;
+  bottom: 0;
+  left: 27cqw;
+  height: 88cqh;
+  width: auto;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 1.5cqh 2cqh rgb(16 16 16 / 0.18));
+  will-change: transform;
+}
+
+/* ---- Small text --------------------------------------------------------- */
+.hero__tag,
+.hero__intro {
+  position: absolute;
+  z-index: 5;
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+
+.hero__tag {
+  left: var(--gutter);
+  top: 63cqh;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1.05;
+  color: var(--c-black);
+}
+
+.hero__intro {
+  right: var(--gutter);
+  bottom: 14cqh;
+  width: min(23ch, 26cqw);
+  display: grid;
+  gap: var(--space-s);
+}
+
+.hero__intro p {
+  max-width: none;
+}
+
+.hero__role {
+  color: var(--c-black);
+}
+
+.hero__cue {
+  position: absolute;
+  z-index: 5;
+  left: var(--gutter);
+  bottom: calc(var(--space-m) + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: var(--step--1);
+  text-decoration: none;
+}
+
+.hero__cue-line {
+  position: relative;
+  width: 3.5rem;
+  height: 1px;
+  overflow: hidden;
+  background: rgb(230 213 189 / 0.35);
+}
+
+.hero__cue-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  animation: hero-cue 2.4s var(--ease-in-out) infinite;
+}
+
+@keyframes hero-cue {
+  0% { transform: translateX(-100%); }
+  55%, 100% { transform: translateX(100%); }
+}
+
+/* ---- Tablet & phone ----------------------------------------------------- */
+/* Portrait screens: lettering on top, you on the left, words on the right. */
+@media (max-width: 760px) {
+  .hero__sun {
+    width: 78cqw;
+    top: 15cqh;
+  }
+
+  .hero__title {
+    inset: 21cqh 0 auto;
+  }
+
+  .hero__line--lead {
+    font-size: 11.5cqw;
+    margin-left: 5cqw;
+  }
+
+  .hero__line--main {
+    font-size: 17cqw;
+  }
+
+  .hero__star {
+    width: 16cqw;
+    right: 6cqw;
+    top: 11cqh;
+  }
+
+  .hero__portrait {
+    height: 64cqh;
+    left: 0;
+  }
+
+  .hero__tag {
+    top: 57cqh;
+    left: auto;
+    right: var(--gutter);
+    text-align: right;
+    font-size: var(--step-1);
+  }
+
+  .hero__intro {
+    top: 68cqh;
+    right: var(--gutter);
+    bottom: auto;
+    width: 40cqw;
+    font-size: 0.72rem;
+    text-align: right;
+  }
+
+  .hero__role {
+    display: none;
+  }
+
+  .hero__cue {
+    left: auto;
+    right: var(--gutter);
+  }
+}

@@ -1,0 +1,312 @@
+/* ==========================================================================
+   PROJECTS
+   No background of its own: it shows the page color (--bg), which is
+   already ivory after About. Black text, burnt orange accents.
+   Default = stacked cards (phone, tablet, reduced motion).
+   The "pinned" block at the bottom is the desktop stage.
+   ========================================================================== */
+
+.projects {
+  position: relative;
+  color: var(--fg);
+  padding-bottom: var(--space-2xl);
+}
+
+/* ---- Header ------------------------------------------------------------- */
+.projects__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-s) var(--space-m);
+  margin-bottom: var(--space-xl);
+}
+
+.projects__title {
+  font-size: var(--step-4);
+}
+
+.projects__count,
+.projects__progress {
+  display: none; /* only shown on the desktop stage */
+}
+
+.projects__count {
+  max-width: none;
+  font-size: var(--step-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.projects__current {
+  color: var(--c-orange-ink);
+  font-weight: 700;
+}
+
+.projects__progress {
+  flex-basis: 100%;
+  height: 2px;
+  background: rgb(16 16 16 / 0.16);
+  overflow: hidden;
+}
+
+.projects__bar {
+  display: block;
+  height: 100%;
+  background: var(--c-orange);
+  transform-origin: 0 50%;
+  transform: scaleX(0.2);
+}
+
+/* ---- Card list (stacked) ------------------------------------------------ */
+.projects__list {
+  display: grid;
+  gap: var(--space-2xl);
+}
+
+.project {
+  display: grid;
+  gap: var(--space-l);
+}
+
+.project__visual {
+  order: -1; /* picture first on phones */
+}
+
+/* ---- Text --------------------------------------------------------------- */
+.project__num {
+  margin-bottom: var(--space-s);
+  font-size: var(--step--1);
+  color: var(--c-orange-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.project__title {
+  font-size: var(--step-4);
+  max-width: 12ch;
+}
+
+.project__subtitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-s);
+  margin-top: var(--space-s);
+  font-size: var(--step-1);
+  font-weight: 700;
+  color: var(--c-orange-ink);
+}
+
+.project__tag {
+  padding: 0.2em 0.75em;
+  border-radius: 999px;
+  background: var(--c-orange-ink);
+  color: var(--c-ivory);
+  font-size: var(--step--1);
+  font-weight: 400;
+}
+
+.project__desc {
+  margin-top: var(--space-s);
+  max-width: 46ch;
+}
+
+.project__label {
+  margin-top: var(--space-m);
+  margin-bottom: var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  line-height: var(--leading-body);
+  color: var(--c-orange-ink);
+}
+
+.project__tech,
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  padding: 0;
+  list-style: none;
+}
+
+.project__tech li {
+  padding: 0.15em 0.75em;
+  border: 1px solid rgb(16 16 16 / 0.28);
+  border-radius: 999px;
+  font-size: var(--step--1);
+}
+
+.project__links {
+  gap: var(--space-xs) var(--space-m);
+  margin-top: var(--space-m);
+}
+
+.project__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding-block: var(--space-2xs);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid var(--c-orange);
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+
+a.project__link:hover {
+  color: var(--c-orange-ink);
+  border-color: var(--c-black);
+}
+
+.project__link--soon {
+  font-weight: 400;
+  color: rgb(16 16 16 / 0.66);
+  border-bottom: 2px dashed rgb(16 16 16 / 0.28);
+  cursor: default;
+}
+
+.project__soon {
+  padding: 0.05em 0.6em;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: var(--step--1);
+}
+
+/* ---- Visual card -------------------------------------------------------- */
+.project__visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.project__frame {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: clamp(0.6rem, 1.6cqi, 1.1rem);
+  border-radius: clamp(1.25rem, 3vw, 2.25rem);
+  background: var(--c-orange);
+  will-change: transform, opacity;
+}
+
+.project__image,
+.project__placeholder {
+  width: 100%;
+  height: 100%;
+  border-radius: clamp(0.8rem, 2vw, 1.5rem);
+}
+
+.project__image {
+  object-fit: cover;
+}
+
+.project__placeholder {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-s);
+  padding: clamp(1rem, 5cqi, 2.5rem);
+  overflow: hidden;
+  background: var(--c-black);
+  color: var(--c-ivory);
+}
+
+.project__star {
+  position: absolute;
+  top: -12%;
+  right: -10%;
+  width: 52%;
+  color: var(--c-orange);
+}
+
+.project__ph-title {
+  position: relative;
+  max-width: 11ch;
+  font-family: var(--font-display);
+  font-size: min(var(--step-4), 11cqi);
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+.project__ph-tech {
+  position: relative;
+  font-size: var(--step--1);
+  color: rgb(230 213 189 / 0.72);
+}
+
+/* ---- Desktop stage (pinned) ---------------------------------------------
+   Same query as WIDE + MOTION in Projects.jsx. */
+@media (min-width: 64rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
+  .projects {
+    padding-bottom: 0;
+  }
+
+  .projects__pin {
+    display: flex;
+    flex-direction: column;
+    height: 100svh;
+    padding-block: var(--space-l);
+  }
+
+  .projects__head {
+    margin-bottom: var(--space-m);
+  }
+
+  .projects__title {
+    font-size: var(--step-3);
+  }
+
+  .projects__count,
+  .projects__progress {
+    display: block;
+  }
+
+  .projects__list {
+    flex: 1;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  /* Every project shares one spot on the stage; GSAP swaps them. */
+  .project {
+    grid-area: 1 / 1;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(2.5rem, 5vw, 6rem);
+    align-items: center;
+    min-height: 0;
+  }
+
+  .project:not(.is-active) {
+    pointer-events: none;
+  }
+
+  /* Hidden until GSAP brings them in (avoids a flash of stacked cards). */
+  .project:not(:first-child) .project__info,
+  .project:not(:first-child) .project__frame {
+    opacity: 0;
+  }
+
+  .project__num {
+    display: none;
+  }
+
+  .project__visual {
+    order: 0;
+    height: 100%;
+  }
+
+  .project__frame {
+    width: min(100%, calc((100svh - 13rem) * 4 / 3));
+  }
+
+  .project__title {
+    font-size: min(var(--step-4), 10svh);
+  }
+}
+
+/* ---- Phone -------------------------------------------------------------- */
+@media (max-width: 760px) {
+  .project {
+    gap: var(--space-m);
+  }
+}

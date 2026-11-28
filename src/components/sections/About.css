@@ -1,0 +1,101 @@
+/* ==========================================================================
+   ABOUT
+   No background of its own: it shows the page color (--bg), which GSAP
+   melts from orange to ivory as this section scrolls in.
+   ========================================================================== */
+
+.about {
+  position: relative;
+  color: var(--fg);
+  padding-block: var(--space-2xl);
+}
+
+.about__title {
+  font-size: var(--step-4);
+  max-width: 13ch;
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2.5rem, 7vw, 8rem);
+  align-items: center;
+  margin-top: var(--space-xl);
+}
+
+/* ---- Portrait in a sun-shaped arch -------------------------------------- */
+.about__figure {
+  position: relative;
+  margin: 0;
+}
+
+.about__arch {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 999px 999px 1.5rem 1.5rem;
+  background: var(--c-orange);
+}
+
+.about__photo {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 118%;
+  max-width: none;
+  translate: -50% 0;
+  transform-origin: 50% 100%;
+}
+
+.about__star {
+  position: absolute;
+  top: -1.25rem;
+  right: -1.25rem;
+  width: clamp(4.5rem, 9vw, 7.5rem);
+  color: var(--c-black);
+}
+
+/* ---- Story + details ---------------------------------------------------- */
+.about__story {
+  font-size: clamp(1.15rem, 0.95rem + 0.9vw, 1.65rem);
+  line-height: 1.5;
+  max-width: 34ch;
+}
+
+.about__details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-l) var(--space-m);
+  margin-top: var(--space-xl);
+}
+
+.about__detail {
+  padding-top: var(--space-s);
+  border-top: 1px solid rgb(16 16 16 / 0.22);
+}
+
+.about__detail dt {
+  margin-bottom: 0.35rem;
+  font-size: var(--step--1);
+  color: var(--c-orange-ink);
+}
+
+.about__detail dd {
+  margin: 0;
+  font-size: var(--step-0);
+}
+
+/* ---- Phone -------------------------------------------------------------- */
+@media (max-width: 760px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about__figure {
+    width: min(100%, 22rem);
+  }
+
+  .about__details {
+    grid-template-columns: 1fr;
+  }
+}

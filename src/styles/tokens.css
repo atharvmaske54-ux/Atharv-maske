@@ -1,0 +1,77 @@
+/* ==========================================================================
+   DESIGN TOKENS
+   Every color, font, size and timing in the site comes from here.
+   Change a value once and the whole portfolio updates.
+   ========================================================================== */
+
+/* Registering the theme colors as real <color> properties lets the browser
+   (and GSAP) blend smoothly between them. This powers the scroll color
+   change in Step 5: orange melting into ivory as you scroll. */
+@property --bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #d5360c;
+}
+@property --fg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #e6d5bd;
+}
+
+:root {
+  /* ---- Brand palette ---------------------------------------------------- */
+  --c-orange: #d5360c;   /* burnt orange — hero, contact, accents */
+  --c-ivory: #e6d5bd;    /* warm ivory — calm reading sections */
+  --c-black: #101010;    /* soft black — body text, skills strip */
+
+  /* Slightly deeper orange for small orange text on ivory, so it stays
+     readable (plain #d5360c on ivory is too weak for small sizes). */
+  --c-orange-ink: #b02a06;
+
+  /* ---- Live theme (animated on scroll) ---------------------------------- */
+  --bg: var(--c-orange);
+  --fg: var(--c-ivory);
+  --accent: var(--c-black);
+
+  /* ---- Typography ------------------------------------------------------- */
+  --font-display: 'Shrikhand', 'Cooper Black', 'Georgia', serif;
+  --font-mono: 'Space Mono', ui-monospace, 'SFMono-Regular', 'Menlo', 'Consolas', monospace;
+
+  /* Fluid type scale: each size grows smoothly from phone to desktop. */
+  --step--1: clamp(0.75rem, 0.72rem + 0.15vw, 0.84rem);   /* tiny labels */
+  --step-0: clamp(0.9rem, 0.86rem + 0.2vw, 1rem);         /* body */
+  --step-1: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);    /* lead text */
+  --step-2: clamp(1.4rem, 1.2rem + 0.9vw, 2rem);          /* small headings */
+  --step-3: clamp(2rem, 1.6rem + 2vw, 3.25rem);           /* section headings */
+  --step-4: clamp(2.8rem, 2rem + 4vw, 5.5rem);            /* big statements */
+  --step-hero: clamp(4.2rem, 1.5rem + 13vw, 15rem);       /* your name */
+
+  --leading-tight: 0.88;
+  --leading-body: 1.65;
+
+  /* ---- Space & layout --------------------------------------------------- */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: clamp(5rem, 3rem + 8vw, 10rem);
+
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3.5rem);
+  --max-width: 90rem;
+  --measure: 62ch;  /* comfortable line length for paragraphs */
+
+  /* ---- Motion ----------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);       /* expo-out: fast start, soft landing */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 200ms;
+  --dur-base: 450ms;
+  --dur-slow: 900ms;
+
+  /* ---- Layers ----------------------------------------------------------- */
+  --z-content: 1;
+  --z-nav: 50;
+  --z-menu: 80;
+  --z-loader: 100;
+}
