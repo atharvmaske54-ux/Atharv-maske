@@ -1,0 +1,81 @@
+/* ==========================================================================
+   SKILLS
+   No background of its own: the page color (--bg) melts to soft black as
+   this section arrives, so it reads as a black strip with ivory text.
+   ========================================================================== */
+
+.skills {
+  position: relative;
+  overflow: hidden; /* the long tracks never cause sideways page scroll */
+  color: var(--fg);
+  padding-block: var(--space-2xl);
+}
+
+.skills__row + .skills__row {
+  margin-top: var(--space-m);
+}
+
+.skills__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+/* Every copy is the same width: the gap after the last star (padding)
+   matches the gap between items, so the loop has no visible seam. */
+.skills__group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-l);
+  padding: 0 var(--space-l) 0 0;
+  list-style: none;
+}
+
+.skills__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-l);
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.skills__star {
+  flex-shrink: 0;
+  width: 0.42em;
+  color: var(--c-orange);
+}
+
+@media (min-width: 48rem) {
+  .skills__item {
+    font-size: var(--step-4);
+  }
+}
+
+/* ---- Reduced motion: a still, wrapped list ------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .skills__row {
+    padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px));
+  }
+
+  .skills__track {
+    width: auto;
+  }
+
+  .skills__group {
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-m);
+    padding: 0;
+  }
+
+  .skills__group--copy {
+    display: none;
+  }
+
+  .skills__item {
+    gap: var(--space-m);
+    white-space: normal;
+  }
+}

@@ -126,6 +126,12 @@ export const projects = [
   },
 ];
 
+/* Skills marquee. The list is split in half: first half on the top row,
+   second half on the bottom row. */
+export const skillsSection = {
+  title: 'Skills and tools', // heading read by screen readers
+};
+
 export const skills = [
   'UI/UX Design', 'Figma', 'Wireframing', 'Prototyping', 'HTML', 'CSS',
   'JavaScript', 'TypeScript', 'React', 'React Native', 'Node.js', 'Express',
