@@ -245,6 +245,11 @@ function ProjectCard({ project }) {
             className="project__image"
             src={project.image.src}
             alt={project.image.alt}
+            style={{
+              objectPosition: project.image.position,
+              objectFit: project.image.fit,
+              background: project.image.background,
+            }}
             loading="lazy"
             decoding="async"
           />

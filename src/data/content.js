@@ -5,6 +5,14 @@
    Links set to null show as "coming soon" until you add them.
    ========================================================================== */
 
+// Project screenshots (imported so Vite optimizes and fingerprints them).
+import codenovaShot from '../assets/images/projects/codenova.webp';
+import ecoPickupShot from '../assets/images/projects/eco-pickup.webp';
+import ecoPickupLandingShot from '../assets/images/projects/eco-pickup-landing.webp';
+import guardianxShot from '../assets/images/projects/guardianx.webp';
+import airsketchShot from '../assets/images/projects/airsketch.webp';
+import nothingShot from '../assets/images/projects/nothing-recreation.webp';
+
 export const profile = {
   name: 'Atharv Maske',
   firstName: 'Atharv',
@@ -66,8 +74,10 @@ export const projectsSection = {
      import codenovaShot from '../assets/images/projects/codenova.webp';
      ...
      image: { src: codenovaShot, alt: 'CodeNova editor with the AI mentor panel open' },
-   The image is cropped to fill its frame (cards are tall or short), so keep
-   the important part near the middle. Leave `image` out to keep the placeholder.
+   The image is cropped to fill its frame (cards are tall or short). Use
+   `position` (CSS object-position, e.g. '30% center') to choose which part
+   stays in view, or `fit: 'contain'` + `background` to show the whole image
+   (good for logos). Leave `image` out to keep the placeholder.
    Each card links to its first non-GitHub link (live site), or to GitHub if
    that is the only link with a url. */
 export const projects = [
@@ -80,6 +90,7 @@ export const projects = [
       'An AI-powered coding platform where developers write, run and understand code in the browser, with a code editor, terminal, multi-language support and an AI mentor for learning and debugging.',
     tech: ['React', 'JavaScript', 'Monaco Editor', 'Node.js', 'AI API'],
     status: 'live',
+    image: { src: codenovaShot, alt: 'CodeNova home page: "Explore the coding universe with Code Nova" next to an AI engine panel with stacked robot heads', position: '4% center' },
     links: [
       { label: 'Live site', url: null }, // TODO: add deployed CodeNova URL
       { label: 'GitHub', url: null },    // TODO: add CodeNova repository
@@ -88,17 +99,31 @@ export const projects = [
   {
     id: 'eco-pickup',
     title: 'Eco Pickup',
-    subtitle: 'E-commerce store + 3D landing page',
-    tags: ['E-commerce', 'Full stack', '3D animation'],
+    subtitle: 'Plant-based e-commerce store',
+    tags: ['E-commerce', 'Full stack'],
     description:
-      'A plant-based shopping platform with a smooth buying experience, plus a separate 3D animated landing page that introduces the brand through interactive storytelling.',
-    tech: ['React', 'Node.js', 'MongoDB', 'JavaScript', 'CSS'],
+      'A plant-based shopping platform with a smooth buying experience: product browsing, cart, user accounts with secure login and a Node.js backend.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'Express', 'MongoDB', 'JWT'],
     status: 'live',
+    image: { src: ecoPickupShot, alt: 'Eco Pickup store home page: "Where plants make life better" beside a tall cactus', position: '35% center' },
     links: [
-      { label: 'Store', url: 'https://eco-pick-up-e-commerce-mkr3.vercel.app/' },
-      { label: 'Store code', url: 'https://github.com/atharvmaske54-ux/Eco-PickUP-e-commerce' },
-      { label: 'Landing page', url: 'https://eco-pickup-landing-page.vercel.app/' },
-      { label: 'Landing code', url: 'https://github.com/atharvmaske54-ux/eco-pickup-landing-page' },
+      { label: 'Live site', url: 'https://eco-pick-up-e-commerce-mkr3.vercel.app/' },
+      { label: 'GitHub', url: 'https://github.com/atharvmaske54-ux/Eco-PickUP-e-commerce' },
+    ],
+  },
+  {
+    id: 'eco-pickup-landing',
+    title: 'Eco Pickup landing page',
+    subtitle: '3D animated brand page',
+    tags: ['Landing page', '3D animation', 'Frontend'],
+    description:
+      'A separate 3D animated landing page that introduces the Eco Pickup brand through interactive storytelling.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    status: 'live',
+    image: { src: ecoPickupLandingShot, alt: 'Eco Pickup landing page: "Where every plant inspires life" over a 3D green kiosk in a park', position: '12% center' },
+    links: [
+      { label: 'Live site', url: 'https://eco-pickup-landing-page.vercel.app/' },
+      { label: 'GitHub', url: 'https://github.com/atharvmaske54-ux/eco-pickup-landing-page' },
     ],
   },
   {
@@ -110,6 +135,7 @@ export const projects = [
       'A safety and navigation app with SOS alerts, safe-route planning, risk-zone analysis, incident reporting, companion check-ins and an authority dashboard.',
     tech: ['React Native', 'Expo', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'Python', 'Flask', 'Scikit-learn'],
     status: 'in-progress',
+    image: { src: guardianxShot, alt: 'GuardianX logo: a blue and green shield-shaped G and X', fit: 'contain', background: '#ffffff' },
     links: [
       { label: 'GitHub', url: null }, // TODO: add if the repository is public
     ],
@@ -123,6 +149,7 @@ export const projects = [
       'Draw in the air using hand gestures through a webcam. It tracks finger movements in real time and recognizes the shapes you draw.',
     tech: ['Python', 'OpenCV', 'MediaPipe', 'NumPy'],
     status: 'desktop',
+    image: { src: airsketchShot, alt: 'AirSketch: a person drawing a car outline in the air in front of a webcam, turned into a finished car image', position: 'center' },
     links: [
       { label: 'GitHub', url: null }, // TODO: add AirSketch repository
     ],
@@ -136,6 +163,7 @@ export const projects = [
       'A detailed recreation of noth.in focused on visual accuracy, responsive layouts and smooth interactions, built to sharpen my frontend craft.',
     tech: ['HTML', 'CSS', 'JavaScript'],
     status: 'live',
+    image: { src: nothingShot, alt: 'Nothing-inspired recreation: the word NOTHIN’ in huge black letters on a white page', position: 'left center' },
     links: [
       { label: 'Live site', url: 'https://clone-website-nothin.vercel.app/' },
       { label: 'GitHub', url: 'https://github.com/atharvmaske54-ux/clone-website-nothin' },
@@ -154,43 +182,6 @@ export const skills = [
   'JavaScript', 'TypeScript', 'React', 'React Native', 'Node.js', 'Express',
   'MongoDB', 'Python', '3D Web Design', 'Responsive Design', 'Git', 'GitHub',
 ];
-
-/* The lab: small interactive experiments, after the skills strip. */
-export const labSection = {
-  heading: 'The lab.',
-  intro: 'Small experiments where I play with motion and code.',
-  techLabel: 'Built with',
-  experiments: {
-    shy: {
-      title: 'Shy letters',
-      description: 'Move your cursor or finger near the letters and they back away.',
-      tech: ['GSAP', 'Pointer events'],
-      word: 'HELLO',
-    },
-    starburst: {
-      title: 'Starburst maker',
-      description: 'Shape your own starburst and watch it morph between forms.',
-      tech: ['SVG', 'GSAP', 'React'],
-      pointsLabel: 'Points',
-      spikinessLabel: 'Spikiness',
-      colorLabel: 'Color',
-      randomize: 'Randomize',
-      colors: [
-        { name: 'Burnt orange', value: 'var(--c-orange)' },
-        { name: 'Warm ivory', value: 'var(--c-ivory)' },
-        { name: 'Deep orange', value: 'var(--c-orange-ink)' },
-      ],
-    },
-    gravity: {
-      title: 'Gravity type',
-      description: 'Tap or click to drop letters. They fall, bounce and pile up.',
-      tech: ['Canvas 2D', 'Hand-written physics'],
-      hint: 'Tap to drop letters',
-      clear: 'Clear',
-      chars: 'ATHARVMASKE&?!*@#',
-    },
-  },
-};
 
 /* Contact section + footer. Email and social links come from `contact` above. */
 export const contactSection = {
@@ -223,7 +214,6 @@ export const contactSection = {
 export const navLinks = [
   { label: 'Work', href: '#work' },
   { label: 'About', href: '#about' },
-  { label: 'Lab', href: '#lab' },
   { label: 'Contact', href: '#contact' },
 ];
 
