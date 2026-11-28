@@ -138,6 +138,21 @@ export const skills = [
   'MongoDB', 'Python', '3D Web Design', 'Responsive Design', 'Git', 'GitHub',
 ];
 
+/* Contact section + footer. Email and social links come from `contact` above. */
+export const contactSection = {
+  heading: "Let's build something.",
+  intro: 'Open to freelance web projects. Tell me about yours.',
+  copyEmail: 'Copy email',
+  copied: 'Copied!',
+  copiedAnnouncement: 'Email copied', // read out by screen readers after copying
+  emailLabel: 'Email me at',         // screen-reader prefix for the big email link
+  linkedin: 'LinkedIn',
+  github: 'GitHub',
+  newTab: '(opens in a new tab)',
+  backToTop: 'Back to top',
+  copyright: `© ${new Date().getFullYear()} ${profile.name}`,
+};
+
 export const navLinks = [
   { label: 'Work', href: '#work' },
   { label: 'About', href: '#about' },

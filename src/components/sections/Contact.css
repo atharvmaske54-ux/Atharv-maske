@@ -1,0 +1,198 @@
+/* ==========================================================================
+   CONTACT + FOOTER
+   No background of its own: the page color (--bg) melts back to burnt
+   orange as this section arrives. Ivory text, ivory sun, black starburst.
+   ========================================================================== */
+
+.contact {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+  color: var(--fg);
+  padding-top: var(--space-2xl);
+}
+
+/* ---- Decoration --------------------------------------------------------- */
+/* The horizon: a box around the heading that clips the sun at the heading's
+   baseline. At rest the top half of the sun shows; GSAP starts it lower. */
+.contact__horizon {
+  --sun: min(80vw, 40rem);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+  min-height: calc(var(--sun) / 2 + var(--space-m));
+  padding-bottom: var(--space-s); /* room for the "g" descender above the cut */
+  overflow: clip;
+}
+
+.contact__sun {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: 0;
+  width: var(--sun);
+  aspect-ratio: 1;
+  translate: -50% 50%;
+  border-radius: 50%;
+  background: var(--c-ivory);
+}
+
+.contact__star {
+  position: absolute;
+  z-index: 2;
+  top: var(--space-xl);
+  right: var(--gutter);
+  width: clamp(4.5rem, 10vw, 8.5rem);
+  color: var(--c-black);
+}
+
+/* ---- Main --------------------------------------------------------------- */
+.contact__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-bottom: var(--space-2xl);
+}
+
+.contact__title {
+  position: relative;
+  z-index: 1;
+  max-width: 11ch;
+  font-size: var(--step-4);
+  line-height: 0.92;
+  color: var(--c-ivory);
+  /* Same cut-paper outline as the hero letters, so they read over the sun. */
+  -webkit-text-stroke: 0.07em var(--c-orange);
+  paint-order: stroke fill;
+}
+
+/* Room for the outline and swashes inside each word's reveal mask. */
+.contact__word-mask {
+  padding: 0.14em 0.1em 0.08em;
+  margin: -0.14em -0.1em -0.08em;
+}
+
+.contact__intro {
+  margin-top: var(--space-l);
+  font-size: var(--step-1);
+  max-width: 34ch;
+}
+
+.contact__email-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-s) var(--space-m);
+  margin-top: var(--space-l);
+}
+
+.contact__email {
+  font-size: var(--step-2);
+  font-weight: 700;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 2px no-repeat;
+  padding-bottom: 0.1em;
+}
+
+.contact__email:hover {
+  color: var(--c-black);
+}
+
+.contact__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: var(--space-xs) var(--space-m);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: var(--step--1);
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.contact__button:hover {
+  background: var(--c-ivory);
+  color: var(--c-black);
+}
+
+.contact__social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-xs) var(--space-l);
+  margin-top: var(--space-l);
+  padding: 0;
+  list-style: none;
+}
+
+/* Underline grows from left to right on hover. */
+.contact__link {
+  display: inline-block;
+  padding-block: var(--space-xs);
+  font-size: var(--step-1);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left calc(100% - var(--space-xs)) / 0 1px no-repeat;
+  transition: background-size var(--dur-base) var(--ease-out);
+}
+
+.contact__link:hover,
+.contact__link:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* ---- Footer ------------------------------------------------------------- */
+.contact__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s) var(--space-m);
+  padding-block: var(--space-m) calc(var(--space-m) + env(safe-area-inset-bottom, 0px));
+  font-size: var(--step--1);
+  /* The thin ivory line above the footer row. */
+  background: linear-gradient(var(--c-ivory), var(--c-ivory)) top / calc(100% - 2 * var(--gutter)) 1px no-repeat;
+}
+
+.contact__footer p {
+  max-width: none;
+}
+
+/* ---- Desktop ------------------------------------------------------------ */
+@media (min-width: 48rem) {
+  .contact__title {
+    font-size: min(var(--step-hero), 10.5vw);
+  }
+}
+
+/* ---- Phone: stack everything, full-width buttons ------------------------ */
+@media (max-width: 47.99rem) {
+  .contact__email-row {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .contact__button {
+    width: 100%;
+    min-height: 3rem;
+  }
+
+  .contact__footer {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+}
