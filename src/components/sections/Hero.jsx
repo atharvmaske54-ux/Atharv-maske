@@ -33,11 +33,11 @@ const ASCII = {
   crumble: [0.09, 0.9],       // scroll range where characters fall apart
 };
 
-const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
-const mix = (a, b, t) => Math.round(a + (b - a) * t);
+export const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+export const mix = (a, b, t) => Math.round(a + (b - a) * t);
 
 /* Reads the photo into a grid of characters ("particles"). */
-function buildParticles(image, cssW, cssH) {
+export function buildParticles(image, cssW, cssH) {
   const fontSize = cssW < 420 ? 6.5 : cssW < 700 ? 8 : 9;
   const cellW = fontSize * 0.62;
   const cellH = fontSize * 1.02;
@@ -90,7 +90,7 @@ function buildParticles(image, cssW, cssH) {
 }
 
 /* Draws the characters. scatter: 0 = assembled photo, 1 = fully fallen apart. */
-function drawParticles(ctx, field, cssW, cssH, dpr, scatter, visibility) {
+export function drawParticles(ctx, field, cssW, cssH, dpr, scatter, visibility) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
   if (!field || visibility <= 0.001) return;

@@ -3,3 +3,6 @@ dist
 .DS_Store
 *.log
 .vercel
+
+# Test coverage report (npm run test:coverage)
+coverage
