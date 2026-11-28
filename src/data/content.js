@@ -23,10 +23,19 @@ export const profile = {
   },
 };
 
+/* The loading screen shown on the first visit. */
+export const preloader = {
+  left: 'Beyond the interface',
+  right: profile.name,
+};
+
 export const contact = {
   email: 'atharvmaske54@gmail.com',
   linkedin: 'https://linkedin.com/in/atharv-vasant-maske-35349a3b4',
   github: 'https://github.com/atharvmaske54-ux',
+  // Web3Forms public access key (safe to ship in the browser; it only lets
+  // people send messages to your inbox).
+  web3formsKey: '4186373d-c1ca-4cc6-978b-d1a32ae2ca56',
 };
 
 /* Labels for the Projects section ("Selected work"). */
@@ -138,6 +147,43 @@ export const skills = [
   'MongoDB', 'Python', '3D Web Design', 'Responsive Design', 'Git', 'GitHub',
 ];
 
+/* The lab: small interactive experiments, after the skills strip. */
+export const labSection = {
+  heading: 'The lab.',
+  intro: 'Small experiments where I play with motion and code.',
+  techLabel: 'Built with',
+  experiments: {
+    shy: {
+      title: 'Shy letters',
+      description: 'Move your cursor or finger near the letters and they back away.',
+      tech: ['GSAP', 'Pointer events'],
+      word: 'HELLO',
+    },
+    starburst: {
+      title: 'Starburst maker',
+      description: 'Shape your own starburst and watch it morph between forms.',
+      tech: ['SVG', 'GSAP', 'React'],
+      pointsLabel: 'Points',
+      spikinessLabel: 'Spikiness',
+      colorLabel: 'Color',
+      randomize: 'Randomize',
+      colors: [
+        { name: 'Burnt orange', value: 'var(--c-orange)' },
+        { name: 'Warm ivory', value: 'var(--c-ivory)' },
+        { name: 'Deep orange', value: 'var(--c-orange-ink)' },
+      ],
+    },
+    gravity: {
+      title: 'Gravity type',
+      description: 'Tap or click to drop letters. They fall, bounce and pile up.',
+      tech: ['Canvas 2D', 'Hand-written physics'],
+      hint: 'Tap to drop letters',
+      clear: 'Clear',
+      chars: 'ATHARVMASKE&?!*@#',
+    },
+  },
+};
+
 /* Contact section + footer. Email and social links come from `contact` above. */
 export const contactSection = {
   heading: "Let's build something.",
@@ -150,14 +196,36 @@ export const contactSection = {
   github: 'GitHub',
   newTab: '(opens in a new tab)',
   backToTop: 'Back to top',
+  form: {
+    title: 'Send a message',     // read by screen readers as the form's name
+    nameLabel: 'Your name',
+    emailLabel: 'Your email',
+    messageLabel: 'Your message',
+    submit: 'Send message',
+    sending: 'Sending...',
+    success: "Thanks! I'll reply within 24 hours.",
+    error: `Something went wrong. Email me directly at ${contact.email}`,
+    subject: (name) => `New portfolio enquiry from ${name}`,
+    fromName: 'Atharv Maske Portfolio',
+    orEmail: 'Or email me directly',
+  },
   copyright: `© ${new Date().getFullYear()} ${profile.name}`,
 };
 
 export const navLinks = [
   { label: 'Work', href: '#work' },
   { label: 'About', href: '#about' },
+  { label: 'Lab', href: '#lab' },
   { label: 'Contact', href: '#contact' },
 ];
+
+/* Navbar + mobile menu labels. */
+export const navbar = {
+  navLabel: 'Main',
+  menuOpen: 'Menu',
+  menuClose: 'Close',
+  menuLabel: 'Site menu',      // screen-reader name for the full-screen menu
+};
 
 /* The scroll color flow we agreed on. Step 5 animates between these. */
 export const sectionThemes = {

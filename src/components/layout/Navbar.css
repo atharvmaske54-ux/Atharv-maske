@@ -1,0 +1,202 @@
+/* ==========================================================================
+   NAVBAR + MOBILE MENU
+   ========================================================================== */
+
+/* The wrapper only exists to scope GSAP; it takes no space. */
+.navbar-root {
+  display: contents;
+}
+
+/* ---- Hero bar (top of the page) ----------------------------------------- */
+.navbar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: var(--z-nav);
+  color: var(--c-black);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  padding-top: calc(env(safe-area-inset-top, 0px) + var(--space-m));
+  padding-bottom: var(--space-s);
+}
+
+.navbar__brand {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1;
+  color: inherit;
+  text-decoration: none;
+}
+
+.navbar__links {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.75rem);
+  list-style: none;
+  padding: 0;
+  font-size: var(--step--1);
+}
+
+.navbar__links a {
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: background-size var(--dur-base) var(--ease-out);
+}
+
+.navbar__links a:hover,
+.navbar__links a:focus-visible,
+.navbar__links a[aria-current] {
+  background-size: 100% 1px;
+}
+
+.navbar__toggle {
+  display: none;
+  font-size: var(--step--1);
+  line-height: 1;
+  padding: var(--space-xs) var(--space-s);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+
+/* ---- Pill (after scrolling past the hero) ------------------------------- */
+.navbar--pill {
+  position: fixed;
+  inset: auto;
+  top: calc(env(safe-area-inset-top, 0px) + var(--space-s));
+  left: 50%;
+  translate: -50% 0;
+  max-width: calc(100% - 2 * var(--gutter));
+  color: var(--fg);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fg) 18%, transparent);
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.navbar--pill .navbar__inner {
+  width: auto;
+  max-width: none;
+  gap: var(--space-l);
+  padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-m);
+}
+
+.navbar--pill .navbar__brand {
+  font-size: var(--step-1);
+}
+
+.navbar--pill .navbar__links {
+  padding-right: var(--space-s);
+}
+
+/* Slides up out of view while scrolling down. Comes back if a keyboard
+   user tabs into it. */
+.navbar--hidden {
+  transform: translateY(calc(-100% - var(--space-l)));
+}
+
+.navbar--hidden:focus-within {
+  transform: none;
+}
+
+/* Switching between hero bar and pill happens without a slide. */
+.navbar--instant {
+  transition: none;
+}
+
+/* ---- Menu open: the bar sits on top of the orange menu ------------------ */
+.navbar--open {
+  z-index: calc(var(--z-menu) + 1);
+  color: var(--c-ivory);
+  background: transparent;
+  border-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ---- Full-screen mobile menu -------------------------------------------- */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-menu);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-l);
+  padding-top: calc(env(safe-area-inset-top, 0px) + var(--space-2xl));
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--space-l));
+  background: var(--c-orange);
+  color: var(--c-ivory);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.menu[hidden] {
+  display: none;
+}
+
+.menu__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  list-style: none;
+  padding: 0;
+}
+
+.menu__link {
+  display: inline-block;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  line-height: 1.1;
+  color: inherit;
+  text-decoration: none;
+}
+
+.menu__link-inner {
+  display: inline-block;
+}
+
+.menu__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+}
+
+.menu__footer a {
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+
+.menu__social {
+  display: flex;
+  gap: var(--space-m);
+}
+
+/* ---- Mobile: the Menu button replaces the links ------------------------- */
+@media (max-width: 759.98px) {
+  .navbar__nav {
+    display: none;
+  }
+
+  .navbar__toggle {
+    display: inline-block;
+  }
+
+  .navbar--pill .navbar__inner {
+    gap: var(--space-m);
+  }
+}
+
+@media (min-width: 760px) {
+  .menu {
+    display: none;
+  }
+}

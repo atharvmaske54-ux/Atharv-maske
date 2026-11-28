@@ -13,7 +13,8 @@ import { gsap, ScrollTrigger, useGSAP } from '../../lib/gsap';
 import { useSmoothScroll } from '../../context/SmoothScrollProvider';
 import WarpText from '../ui/WarpText';
 import Starburst from '../ui/Starburst';
-import { navLinks, profile } from '../../data/content';
+import { onPreloaderDone } from '../../lib/preloader';
+import { profile } from '../../data/content';
 import portrait from '../../assets/images/hero-portrait.webp';
 import './Hero.css';
 
@@ -220,7 +221,9 @@ export default function Hero() {
         state.intro = 1;
         state.draw();
 
-        const intro = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.15 });
+        const intro = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.15, paused: true });
+        // Wait for the preloader to hand over (plays right away if it was skipped).
+        const offPreloader = onPreloaderDone(() => intro.play());
         intro
           // The sun rises once into place. After this it never moves again.
           .fromTo(
@@ -254,6 +257,7 @@ export default function Hero() {
         gsap.to('.hero__title', { yPercent: -14, ease: 'none', scrollTrigger: scroll });
 
         return () => {
+          offPreloader();
           state.intro = 0;
           state.scroll = 0;
           state.draw();
@@ -272,23 +276,6 @@ export default function Hero() {
 
   return (
     <section ref={root} className="hero" id="top" aria-labelledby="hero-title">
-      <header className="hero__bar container">
-        <a href="#top" className="hero__brand" onClick={(e) => onNav(e, 0)}>
-          {profile.firstName}
-        </a>
-        <nav aria-label="Main">
-          <ul className="hero__nav">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} onClick={(e) => onNav(e, link.href)}>
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </header>
-
       <div className="hero__stage">
         <div className="hero__sun" aria-hidden="true" />
 
@@ -312,7 +299,7 @@ export default function Hero() {
           alt=""
           width={PORTRAIT_W}
           height={PORTRAIT_H}
-          fetchpriority="high"
+          fetchPriority="high"
           decoding="async"
           style={{ opacity: 0 }}
         />

@@ -87,6 +87,81 @@
   max-width: 34ch;
 }
 
+/* ---- Form --------------------------------------------------------------- */
+.contact__form {
+  display: grid;
+  gap: var(--space-m);
+  width: 100%;
+  max-width: 36rem;
+  margin-top: var(--space-l);
+  text-align: left;
+}
+
+.contact__field {
+  display: grid;
+  gap: var(--space-2xs);
+}
+
+.contact__field label {
+  font-size: var(--step--1);
+}
+
+.contact__field input,
+.contact__field textarea {
+  width: 100%;
+  padding: var(--space-xs) 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
+  font-size: var(--step-1);
+  line-height: 1.4;
+}
+
+.contact__field textarea {
+  resize: vertical;
+  min-height: 7rem;
+}
+
+.contact__field input:focus-visible,
+.contact__field textarea:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/* Honeypot: out of sight and out of the tab order. */
+.contact__botcheck {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contact__submit {
+  justify-self: start;
+}
+
+.contact__submit:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.contact__status {
+  min-height: 1lh;
+  font-size: var(--step-0);
+}
+
+.contact__status--error {
+  font-weight: 700;
+}
+
+.contact__or {
+  margin-top: var(--space-xl);
+  font-size: var(--step--1);
+}
+
 .contact__email-row {
   display: flex;
   flex-wrap: wrap;

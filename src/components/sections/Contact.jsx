@@ -18,6 +18,7 @@ const ORANGE = '#d5360c';
 const IVORY = '#e6d5bd';
 
 const COPIED_MS = 2000;
+const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
 
 // Clipboard API first; old-school hidden textarea as a fallback.
 async function copyText(text) {
@@ -48,7 +49,32 @@ export default function Contact() {
   const resetTimer = useRef(0);
   const [copied, setCopied] = useState(false);
   const [announcement, setAnnouncement] = useState('');
+  const [formStatus, setFormStatus] = useState('idle'); // idle | sending | success | error
   const { scrollTo } = useSmoothScroll();
+  const form = copy.form;
+
+  // Web3Forms: FormData from the form + access key, POSTed as multipart.
+  const onSubmit = async (event) => {
+    event.preventDefault();
+    const formEl = event.currentTarget;
+    const data = new FormData(formEl);
+    data.append('access_key', contact.web3formsKey);
+    data.set('subject', form.subject(String(data.get('name') || '').trim()));
+
+    setFormStatus('sending');
+    try {
+      const response = await fetch(WEB3FORMS_URL, { method: 'POST', body: data });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.message || 'Request failed');
+      formEl.reset();
+      setFormStatus('success');
+    } catch {
+      setFormStatus('error');
+    }
+  };
+
+  const statusText =
+    formStatus === 'success' ? form.success : formStatus === 'error' ? form.error : '';
 
   useEffect(() => () => clearTimeout(resetTimer.current), []);
 
@@ -138,6 +164,47 @@ export default function Contact() {
           </h2>
         </div>
         <p className="contact__intro">{copy.intro}</p>
+
+        <form className="contact__form" onSubmit={onSubmit} aria-label={form.title}>
+          <input type="hidden" name="subject" value={form.subject('')} />
+          <input type="hidden" name="from_name" value={form.fromName} />
+          {/* Honeypot: hidden from people, bots tick it and get rejected. */}
+          <input
+            type="checkbox"
+            name="botcheck"
+            className="contact__botcheck"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
+
+          <div className="contact__field">
+            <label htmlFor="contact-name">{form.nameLabel}</label>
+            <input id="contact-name" name="name" type="text" autoComplete="name" required />
+          </div>
+          <div className="contact__field">
+            <label htmlFor="contact-email">{form.emailLabel}</label>
+            <input id="contact-email" name="email" type="email" autoComplete="email" required />
+          </div>
+          <div className="contact__field">
+            <label htmlFor="contact-message">{form.messageLabel}</label>
+            <textarea id="contact-message" name="message" rows={5} required />
+          </div>
+
+          <button
+            type="submit"
+            className="contact__button contact__submit"
+            disabled={formStatus === 'sending'}
+          >
+            {formStatus === 'sending' ? form.sending : form.submit}
+          </button>
+
+          <p className={`contact__status contact__status--${formStatus}`} aria-live="polite">
+            {statusText}
+          </p>
+        </form>
+
+        <p className="contact__or">{form.orEmail}</p>
 
         <div className="contact__email-row">
           <a className="contact__email" href={`mailto:${contact.email}`}>

@@ -16,47 +16,6 @@
   isolation: isolate;
 }
 
-/* ---- Top bar ------------------------------------------------------------ */
-.hero__bar {
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-m);
-  padding-top: calc(env(safe-area-inset-top, 0px) + var(--space-m));
-  padding-bottom: var(--space-s);
-}
-
-.hero__brand {
-  font-family: var(--font-display);
-  font-size: var(--step-2);
-  line-height: 1;
-  color: var(--c-black);
-  text-decoration: none;
-}
-
-.hero__nav {
-  display: flex;
-  gap: clamp(1rem, 3vw, 2.75rem);
-  list-style: none;
-  padding: 0;
-  font-size: var(--step--1);
-}
-
-.hero__nav a {
-  color: var(--c-black);
-  text-decoration: none;
-  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
-  transition: background-size var(--dur-base) var(--ease-out);
-}
-
-.hero__nav a:hover,
-.hero__nav a:focus-visible {
-  background-size: 100% 1px;
-}
-
 /* ---- Stage -------------------------------------------------------------- */
 .hero__stage {
   position: absolute;

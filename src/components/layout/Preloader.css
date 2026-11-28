@@ -1,0 +1,67 @@
+/* ==========================================================================
+   PRELOADER
+   ========================================================================== */
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loader);
+  background: var(--c-black);
+  color: var(--c-ivory);
+  overflow: hidden;
+  will-change: transform;
+}
+
+.preloader__label {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + var(--space-m));
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  line-height: 1;
+}
+
+.preloader__label--left {
+  left: var(--gutter);
+}
+
+.preloader__label--right {
+  right: var(--gutter);
+  text-align: right;
+}
+
+.preloader__star {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(3.5rem, 2.5rem + 5vw, 7rem);
+  aspect-ratio: 1;
+  margin: calc(clamp(3.5rem, 2.5rem + 5vw, 7rem) / -2) 0 0 calc(clamp(3.5rem, 2.5rem + 5vw, 7rem) / -2);
+  color: var(--c-orange);
+  will-change: transform;
+}
+
+.preloader__star-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.preloader__count {
+  position: absolute;
+  left: var(--gutter);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + var(--space-m));
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--step-hero);
+  line-height: var(--leading-tight);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+/* Fixed-width digit box, so the number never shifts as it changes. */
+.preloader__count span {
+  display: inline-block;
+  min-width: 3ch;
+}
