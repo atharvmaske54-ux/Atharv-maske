@@ -5,7 +5,7 @@ Retro 70s style: burnt orange, warm ivory and soft black, Shrikhand + Space Mono
 
 ## Run it on your computer
 
-You need Node.js 20 or newer (check with `node -v`).
+You need Node.js 24 (22.12 or newer also works; check with `node -v`).
 
 ```bash
 npm install      # first time only: downloads the libraries
@@ -24,7 +24,8 @@ npm run preview  # check the built version locally
 1. Push this folder to a GitHub repository.
 2. Go to vercel.com, sign in with GitHub, click **Add New → Project**.
 3. Pick the repository and click **Import**. Vercel detects Vite by itself
-   (build command `npm run build`, output folder `dist`). Click **Deploy**.
+   (build command `npm run build`, output folder `dist`). Node 24.x is picked
+   up from `engines` in package.json. Click **Deploy**.
 4. When it's live, copy your address (for example `https://your-name.vercel.app`)
    and replace the placeholder `https://atharvmaske-portfolio.vercel.app` in:
    - `index.html` (canonical link, og:url, og:image, twitter:image)

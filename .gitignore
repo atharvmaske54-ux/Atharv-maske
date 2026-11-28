@@ -4,5 +4,8 @@ dist
 *.log
 .vercel
 
+# Local environment files (secrets never go in git)
+.env*
+
 # Test coverage report (npm run test:coverage)
 coverage
