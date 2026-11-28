@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap, SplitText, useGSAP } from '../../lib/gsap';
 import { useSmoothScroll } from '../../context/SmoothScrollProvider';
 import Starburst from '../ui/Starburst';
+import ResumeButton from '../ui/ResumeButton';
 import { contact, contactSection as copy, profile } from '../../data/content';
 import './Contact.css';
 
@@ -214,6 +215,7 @@ export default function Contact() {
           <button type="button" className="contact__button" onClick={onCopy}>
             {copied ? copy.copied : copy.copyEmail}
           </button>
+          <ResumeButton className="contact__resume" />
         </div>
 
         <ul className="contact__social" role="list">

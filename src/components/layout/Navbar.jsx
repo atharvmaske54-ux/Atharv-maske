@@ -12,6 +12,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap, ScrollTrigger, useGSAP } from '../../lib/gsap';
 import { useSmoothScroll } from '../../context/SmoothScrollProvider';
 import { onPreloaderDone } from '../../lib/preloader';
+import ResumeButton from '../ui/ResumeButton';
 import { contact, contactSection, navbar, navLinks, profile } from '../../data/content';
 import './Navbar.css';
 
@@ -307,6 +308,7 @@ export default function Navbar() {
               <span className="visually-hidden"> {contactSection.newTab}</span>
             </a>
           </div>
+          <ResumeButton className="menu__resume" />
         </div>
       </div>
     </div>

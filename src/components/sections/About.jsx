@@ -7,6 +7,7 @@
 import { useRef } from 'react';
 import { gsap, SplitText, useGSAP } from '../../lib/gsap';
 import Starburst from '../ui/Starburst';
+import ResumeButton from '../ui/ResumeButton';
 import { profile, projects } from '../../data/content';
 import portrait from '../../assets/images/profile.webp';
 import './About.css';
@@ -148,6 +149,8 @@ export default function About() {
                 </div>
               ))}
             </dl>
+
+            <ResumeButton className="about__resume" />
           </div>
         </div>
       </div>

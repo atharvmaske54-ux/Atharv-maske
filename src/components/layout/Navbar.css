@@ -175,6 +175,13 @@
   overflow-wrap: anywhere;
 }
 
+/* The menu is always orange, whatever the page color is behind it. */
+.menu__resume {
+  --resume-fg: var(--c-ivory);
+  --resume-bg: var(--c-orange);
+  align-self: flex-start;
+}
+
 .menu__social {
   display: flex;
   gap: var(--space-m);

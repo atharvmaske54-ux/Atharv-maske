@@ -260,7 +260,8 @@
     width: 100%;
   }
 
-  .contact__button {
+  .contact__button,
+  .contact__resume {
     width: 100%;
     min-height: 3rem;
   }

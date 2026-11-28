@@ -69,6 +69,10 @@
   margin-top: var(--space-xl);
 }
 
+.about__resume {
+  margin-top: var(--space-l);
+}
+
 .about__detail {
   padding-top: var(--space-s);
   border-top: 1px solid rgb(16 16 16 / 0.22);

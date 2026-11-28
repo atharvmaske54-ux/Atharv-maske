@@ -36,6 +36,14 @@ export const contact = {
   // Web3Forms public access key (safe to ship in the browser; it only lets
   // people send messages to your inbox).
   web3formsKey: '4186373d-c1ca-4cc6-978b-d1a32ae2ca56',
+  resume: '/Atharv-Maske-Resume.pdf', // file lives in public/
+};
+
+/* The "Download resume" button (About, Contact, mobile menu). */
+export const resumeButton = {
+  label: 'Download resume',
+  ariaLabel: "Download Atharv Maske's resume (PDF)",
+  fileName: 'Atharv-Maske-Resume.pdf', // name the file saves as
 };
 
 /* Labels for the Projects section ("Selected work"). */
