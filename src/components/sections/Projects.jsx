@@ -12,11 +12,11 @@ import { useRef } from 'react';
 import { gsap, Flip, useGSAP } from '../../lib/gsap';
 import Starburst from '../ui/Starburst';
 import { projects, projectsSection as copy } from '../../data/content';
+import { motionQuery } from '../../lib/motion';
 import './Projects.css';
 
 // Keep DESKTOP in sync with the 62rem media queries in Projects.css.
 const DESKTOP = '(min-width: 62rem)';
-const MOTION = '(prefers-reduced-motion: no-preference)';
 const FINE_POINTER = '(hover: hover) and (pointer: fine)';
 
 // Corner each frame opens from, cycling per card.
@@ -48,7 +48,7 @@ export default function Projects() {
     () => {
       const mm = gsap.matchMedia();
 
-      mm.add({ desktop: DESKTOP, motion: MOTION, fine: FINE_POINTER }, (ctx) => {
+      mm.add({ desktop: DESKTOP, motion: motionQuery(), fine: FINE_POINTER }, (ctx) => {
         const { desktop, motion, fine } = ctx.conditions;
         if (!motion) return undefined;
 

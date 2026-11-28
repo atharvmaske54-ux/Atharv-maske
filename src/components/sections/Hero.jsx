@@ -10,6 +10,7 @@
    ========================================================================== */
 import { useEffect, useRef } from 'react';
 import { gsap, ScrollTrigger, useGSAP } from '../../lib/gsap';
+import { isMotionOff, motionQuery } from '../../lib/motion';
 import { useSmoothScroll } from '../../context/SmoothScrollProvider';
 import WarpText from '../ui/WarpText';
 import Starburst from '../ui/Starburst';
@@ -146,7 +147,7 @@ export default function Hero() {
     const canvas = canvasRef.current;
     const photo = photoRef.current;
     if (!canvas || !photo) return undefined;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (isMotionOff()) {
       canvas.style.display = 'none';
       photo.style.opacity = '1'; // reduced motion: just the photo, no effect
       return undefined;
@@ -216,7 +217,7 @@ export default function Hero() {
       const mm = gsap.matchMedia();
       const state = ascii.current;
 
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
+      mm.add(motionQuery(), () => {
         // Portrait starts scattered so it can assemble on load.
         state.intro = 1;
         state.draw();

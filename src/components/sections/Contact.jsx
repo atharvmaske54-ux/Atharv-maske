@@ -7,9 +7,13 @@
    ========================================================================== */
 import { useEffect, useRef, useState } from 'react';
 import { gsap, SplitText, useGSAP } from '../../lib/gsap';
+import { motionQuery } from '../../lib/motion';
 import { useSmoothScroll } from '../../context/SmoothScrollProvider';
 import Starburst from '../ui/Starburst';
 import ResumeButton from '../ui/ResumeButton';
+import { useMagnetic } from '../../hooks/useMagnetic';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
+import { setMotionEnabled } from '../../lib/motion';
 import { contact, contactSection as copy, profile } from '../../data/content';
 import './Contact.css';
 
@@ -52,7 +56,9 @@ export default function Contact() {
   const [announcement, setAnnouncement] = useState('');
   const [formStatus, setFormStatus] = useState('idle'); // idle | sending | success | error
   const { scrollTo } = useSmoothScroll();
+  const motionOff = useReducedMotion();
   const form = copy.form;
+  useMagnetic(root);
 
   // Web3Forms: FormData from the form + access key, POSTed as multipart.
   const onSubmit = async (event) => {
@@ -107,7 +113,7 @@ export default function Contact() {
       );
 
       const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
+      mm.add(motionQuery(), () => {
         // Heading: each word rises out of its own mask.
         SplitText.create('.contact__title', {
           type: 'words',
@@ -196,8 +202,9 @@ export default function Contact() {
             type="submit"
             className="contact__button contact__submit"
             disabled={formStatus === 'sending'}
+            data-magnetic
           >
-            {formStatus === 'sending' ? form.sending : form.submit}
+            <span data-magnetic-inner>{formStatus === 'sending' ? form.sending : form.submit}</span>
           </button>
 
           <p className={`contact__status contact__status--${formStatus}`} aria-live="polite">
@@ -212,8 +219,8 @@ export default function Contact() {
             <span className="visually-hidden">{copy.emailLabel} </span>
             {contact.email}
           </a>
-          <button type="button" className="contact__button" onClick={onCopy}>
-            {copied ? copy.copied : copy.copyEmail}
+          <button type="button" className="contact__button" onClick={onCopy} data-magnetic>
+            <span data-magnetic-inner>{copied ? copy.copied : copy.copyEmail}</span>
           </button>
           <ResumeButton className="contact__resume" />
         </div>
@@ -241,9 +248,19 @@ export default function Contact() {
       <footer className="contact__footer container">
         <p>{copy.copyright}</p>
         <p>{profile.location}</p>
-        <button type="button" className="contact__button contact__top" onClick={() => scrollTo(0)}>
-          {copy.backToTop}
-          <span aria-hidden="true"> ↑</span>
+        <button
+          type="button"
+          className="contact__button contact__motion"
+          aria-pressed={!motionOff}
+          onClick={() => setMotionEnabled(motionOff)}
+        >
+          {copy.animations}: {motionOff ? copy.animationsOff : copy.animationsOn}
+        </button>
+        <button type="button" className="contact__button contact__top" onClick={() => scrollTo(0)} data-magnetic>
+          <span data-magnetic-inner>
+            {copy.backToTop}
+            <span aria-hidden="true"> ↑</span>
+          </span>
         </button>
       </footer>
     </section>

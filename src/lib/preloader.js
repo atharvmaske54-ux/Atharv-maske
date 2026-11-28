@@ -4,6 +4,8 @@
    components (the hero intro) wait for it to finish.
    ========================================================================== */
 
+import { isMotionOff } from './motion';
+
 export const PRELOADER_DONE = 'preloader:done';
 const SEEN_KEY = 'preloader-seen';
 
@@ -21,11 +23,11 @@ function readSeen() {
 /** True on the first visit in this browser session, unless reduced motion is on. */
 export function shouldShowPreloader() {
   if (shouldShow === null) {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    shouldShow = !reduced && !readSeen();
+    shouldShow = !isMotionOff() && !readSeen();
     if (!shouldShow) done = true;
   }
-  return shouldShow;
+  // Once it has run, a remount (e.g. toggling animations) never shows it again.
+  return shouldShow && !done;
 }
 
 /** Called by the preloader when the overlay starts leaving (or on failure). */

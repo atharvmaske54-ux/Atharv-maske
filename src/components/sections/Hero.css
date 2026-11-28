@@ -230,7 +230,7 @@
     right: var(--gutter);
     bottom: auto;
     width: 40cqw;
-    font-size: 0.72rem;
+    font-size: var(--step--1);
     text-align: right;
   }
 

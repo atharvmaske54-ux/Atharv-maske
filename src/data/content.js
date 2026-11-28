@@ -195,6 +195,9 @@ export const contactSection = {
   github: 'GitHub',
   newTab: '(opens in a new tab)',
   backToTop: 'Back to top',
+  animations: 'Animations',  // footer toggle: "Animations: on" / "Animations: off"
+  animationsOn: 'on',
+  animationsOff: 'off',
   form: {
     title: 'Send a message',     // read by screen readers as the form's name
     nameLabel: 'Your name',
@@ -223,13 +226,4 @@ export const navbar = {
   menuOpen: 'Menu',
   menuClose: 'Close',
   menuLabel: 'Site menu',      // screen-reader name for the full-screen menu
-};
-
-/* The scroll color flow we agreed on. Step 5 animates between these. */
-export const sectionThemes = {
-  hero:    { bg: 'var(--c-orange)', fg: 'var(--c-ivory)' },
-  about:   { bg: 'var(--c-ivory)',  fg: 'var(--c-black)' },
-  work:    { bg: 'var(--c-ivory)',  fg: 'var(--c-black)' },
-  skills:  { bg: 'var(--c-black)',  fg: 'var(--c-ivory)' },
-  contact: { bg: 'var(--c-orange)', fg: 'var(--c-ivory)' },
 };

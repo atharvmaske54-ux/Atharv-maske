@@ -54,28 +54,26 @@
   }
 }
 
-/* ---- Reduced motion: a still, wrapped list ------------------------------ */
-@media (prefers-reduced-motion: reduce) {
-  .skills__row {
-    padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px));
-  }
+/* ---- Animations off: a still, wrapped list ------------------------------ */
+.motion-off .skills__row {
+  padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px));
+}
 
-  .skills__track {
-    width: auto;
-  }
+.motion-off .skills__track {
+  width: auto;
+}
 
-  .skills__group {
-    flex-wrap: wrap;
-    gap: var(--space-s) var(--space-m);
-    padding: 0;
-  }
+.motion-off .skills__group {
+  flex-wrap: wrap;
+  gap: var(--space-s) var(--space-m);
+  padding: 0;
+}
 
-  .skills__group--copy {
-    display: none;
-  }
+.motion-off .skills__group--copy {
+  display: none;
+}
 
-  .skills__item {
-    gap: var(--space-m);
-    white-space: normal;
-  }
+.motion-off .skills__item {
+  gap: var(--space-m);
+  white-space: normal;
 }

@@ -7,6 +7,7 @@
    ========================================================================== */
 import { useRef } from 'react';
 import { gsap, ScrollTrigger, useGSAP } from '../../lib/gsap';
+import { motionQuery } from '../../lib/motion';
 import Starburst from '../ui/Starburst';
 import { skills, skillsSection as copy } from '../../data/content';
 import './Skills.css';
@@ -48,7 +49,7 @@ export default function Skills() {
       );
 
       const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
+      mm.add(motionQuery(), () => {
         const speed = { dir: 1, boost: 0 };
 
         const loops = gsap.utils.toArray('.skills__row').map((row) => {

@@ -6,15 +6,18 @@
    ========================================================================== */
 import { useRef } from 'react';
 import { gsap, useGSAP } from '../../lib/gsap';
+import { useMagnetic } from '../../hooks/useMagnetic';
+import { isMotionOff } from '../../lib/motion';
 import { contact, resumeButton as copy } from '../../data/content';
 import './ResumeButton.css';
 
 export default function ResumeButton({ className = '' }) {
   const root = useRef(null);
   const { contextSafe } = useGSAP({ scope: root });
+  useMagnetic(root);
 
   const onClick = contextSafe(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (isMotionOff()) return;
     gsap.fromTo(
       '.resume-button__arrow',
       { y: 0 },
@@ -30,12 +33,15 @@ export default function ResumeButton({ className = '' }) {
       download={copy.fileName}
       aria-label={copy.ariaLabel}
       onClick={onClick}
+      data-magnetic
     >
-      <span className="resume-button__label">{copy.label}</span>
-      <span className="resume-button__icon" aria-hidden="true">
-        <svg className="resume-button__arrow" viewBox="0 0 16 16" focusable="false">
-          <path d="M8 2v10M3.5 7.5 8 12l4.5-4.5M3 14.5h10" />
-        </svg>
+      <span className="resume-button__inner" data-magnetic-inner>
+        <span className="resume-button__label">{copy.label}</span>
+        <span className="resume-button__icon" aria-hidden="true">
+          <svg className="resume-button__arrow" viewBox="0 0 16 16" focusable="false">
+            <path d="M8 2v10M3.5 7.5 8 12l4.5-4.5M3 14.5h10" />
+          </svg>
+        </span>
       </span>
     </a>
   );

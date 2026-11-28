@@ -1,6 +1,7 @@
 # Atharv Maske — Portfolio
 
 Full stack developer & UI/UX designer portfolio, built with React, Vite, GSAP and Lenis.
+Retro 70s style: burnt orange, warm ivory and soft black, Shrikhand + Space Mono.
 
 ## Run it on your computer
 
@@ -18,12 +19,28 @@ npm run build    # creates the optimized site in /dist
 npm run preview  # check the built version locally
 ```
 
-Deploy: push this folder to GitHub, then import the repo on vercel.com.
-Vercel detects Vite automatically, no settings needed.
+## Deploy to Vercel (from GitHub)
+
+1. Push this folder to a GitHub repository.
+2. Go to vercel.com, sign in with GitHub, click **Add New → Project**.
+3. Pick the repository and click **Import**. Vercel detects Vite by itself
+   (build command `npm run build`, output folder `dist`). Click **Deploy**.
+4. When it's live, copy your address (for example `https://your-name.vercel.app`)
+   and replace the placeholder `https://atharvmaske-portfolio.vercel.app` in:
+   - `index.html` (canonical link, og:url, og:image, twitter:image)
+   - `public/robots.txt`
+   - `public/sitemap.xml`
+   Commit and push: Vercel redeploys automatically on every push.
 
 ## Where things live
 
 ```
+index.html                       ← page title, description, share-preview (og) tags
+public/
+├── Atharv-Maske-Resume.pdf      ← the resume behind every "Download resume" button
+├── og-image.png                 ← 1200x630 picture shown when the link is shared
+├── robots.txt, sitemap.xml      ← for search engines
+└── favicon.svg
 src/
 ├── data/content.js              ← ALL your text, projects, skills, links. Edit here.
 ├── styles/
@@ -31,29 +48,37 @@ src/
 │   └── global.css               ← reset, base styles, accessibility helpers
 ├── context/
 │   └── SmoothScrollProvider.jsx ← Lenis smooth scrolling + GSAP sync
-├── lib/gsap.js                  ← GSAP plugins registered once (ScrollTrigger, SplitText)
-├── hooks/useReducedMotion.js    ← respects "reduce motion" device setting
-├── assets/images/hero-portrait.webp ← faceless, mirrored hero photo (44 KB)
+├── lib/
+│   ├── gsap.js                  ← GSAP plugins registered once
+│   ├── motion.js                ← animations on/off (device setting + footer toggle)
+│   └── preloader.js             ← shows the preloader once per visit, tells the hero when it's done
+├── hooks/
+│   ├── useReducedMotion.js      ← true when animations are off
+│   └── useMagnetic.js           ← magnetic hover for buttons and nav links
+├── assets/images/               ← hero portrait, About photo, projects/ screenshots
 └── components/
-    ├── layout/                  ← Navbar, Menu, Footer (Steps 3, 8)
-    ├── sections/                ← Hero, About, Projects, Skills, Contact (Steps 4–8)
-    ├── ui/                      ← small reusable pieces (buttons, links)
-
+    ├── layout/                  ← Preloader, Navbar (with the mobile menu)
+    ├── sections/                ← Hero, About, Projects, Skills, Contact (+ footer)
+    └── ui/                      ← Starburst, WarpText, ResumeButton
 ```
 
-## Smooth scrolling
+## Common edits
 
-Smooth scrolling is on for the whole site. To tune the feel, change `lerp` in
-`src/context/SmoothScrollProvider.jsx`: lower (0.06) is heavier and silkier,
-higher (0.12) is snappier.
+- **Text, links, projects, skills:** `src/data/content.js` only.
+- **Project screenshot:** save it in `src/assets/images/projects/`, import it at the
+  top of `content.js` and add `image: { src, alt, position }` to the project.
+  `position` picks which part shows in the card (e.g. `'30% center'`).
+- **Resume:** replace `public/Atharv-Maske-Resume.pdf` (keep the name).
+- **Contact form:** sends through Web3Forms with the key in `contact.web3formsKey`.
 
-Scroll from code anywhere:
+## Animations
 
-```jsx
-const { scrollTo } = useSmoothScroll();
-scrollTo('#work');   // to a section
-scrollTo(0);         // back to top
-```
+- The footer button **Animations: on / off** turns off smooth scrolling, magnetic
+  buttons and every GSAP animation (everything shows in its final state). The page
+  colors still change while scrolling. The choice is remembered in the browser.
+- By default it follows the device's "reduce motion" setting.
+- Smooth scrolling feel: change `lerp` in `src/context/SmoothScrollProvider.jsx`
+  (0.06 heavier, 0.12 snappier).
 
 ## Still to add
 
@@ -66,11 +91,11 @@ Search for `TODO` in `src/data/content.js`.
 ## Build progress
 
 - [x] 1. Project setup
-- [ ] 2. Preloader
-- [ ] 3. Navbar + mobile menu
+- [x] 2. Preloader
+- [x] 3. Navbar + mobile menu
 - [x] 4. Hero (Beyond The Interface.)
 - [x] 5. About + scroll color change
-- [ ] 6. Projects (pinned scroll)
-- [ ] 7. Skills marquee
-- [ ] 8. Contact + footer
-- [ ] 9. Polish + deploy
+- [x] 6. Projects (screenshots, asymmetric grid)
+- [x] 7. Skills marquee
+- [x] 8. Contact + footer (Web3Forms form, resume download)
+- [x] 9. Polish + launch prep (animations toggle, responsive pass, sharing image, SEO files)

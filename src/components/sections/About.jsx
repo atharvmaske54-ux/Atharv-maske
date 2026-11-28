@@ -6,6 +6,7 @@
    ========================================================================== */
 import { useRef } from 'react';
 import { gsap, SplitText, useGSAP } from '../../lib/gsap';
+import { motionQuery } from '../../lib/motion';
 import Starburst from '../ui/Starburst';
 import ResumeButton from '../ui/ResumeButton';
 import { profile, projects } from '../../data/content';
@@ -44,7 +45,7 @@ export default function About() {
       );
 
       const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
+      mm.add(motionQuery(), () => {
         // Heading: each word rises out of its own mask.
         SplitText.create('.about__title', {
           type: 'words',

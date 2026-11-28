@@ -41,6 +41,7 @@
 }
 
 .navbar__links a {
+  display: inline-block; /* lets the magnetic effect move it */
   color: inherit;
   text-decoration: none;
   background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;

@@ -8,15 +8,36 @@
     <meta name="theme-color" content="#D5360C" />
     <meta name="author" content="Atharv Maske" />
 
+    <!-- Your live address. Placeholder: replace atharvmaske-portfolio.vercel.app
+         here, in public/robots.txt and in public/sitemap.xml once you know it. -->
+    <link rel="canonical" href="https://atharvmaske-portfolio.vercel.app/" />
+
     <!-- Link previews on WhatsApp, LinkedIn, X -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://atharvmaske-portfolio.vercel.app/" />
     <meta property="og:title" content="Atharv Maske — Full Stack Developer & UI/UX Designer" />
     <meta property="og:description" content="I design and build modern web experiences, from first sketch to final code." />
+    <meta property="og:image" content="https://atharvmaske-portfolio.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Atharv Maske, full stack developer and UI/UX designer" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Atharv Maske — Full Stack Developer & UI/UX Designer" />
+    <meta name="twitter:description" content="I design and build modern web experiences, from first sketch to final code." />
+    <meta name="twitter:image" content="https://atharvmaske-portfolio.vercel.app/og-image.png" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
+    <!-- Apply the saved "Animations: off" choice before the first paint. -->
+    <script>
+      try {
+        var a = localStorage.getItem('animations');
+        if (a === 'off' || (a !== 'on' && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+          document.documentElement.classList.add('motion-off');
+        }
+      } catch (e) {}
+    </script>
     <div id="root"></div>
     <noscript>Atharv Maske — full stack developer and UI/UX designer. Email: atharvmaske54@gmail.com</noscript>
     <script type="module" src="/src/main.jsx"></script>

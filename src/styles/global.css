@@ -86,6 +86,12 @@ p {
   color: var(--c-ivory);
 }
 
+/* Text inside a magnetic button (see src/hooks/useMagnetic.js) must be a
+   box so it can move. */
+[data-magnetic-inner] {
+  display: inline-block;
+}
+
 /* ---- Accessibility ------------------------------------------------------ */
 
 /* Visible focus ring for keyboard users only. currentColor means it always
@@ -126,17 +132,16 @@ p {
   transform: translateY(0);
 }
 
-/* People who ask their device for less motion get a calm, still site.
-   (Smooth scrolling also switches off for them; see SmoothScrollProvider.) */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+/* Animations off (device "reduce motion" setting or the footer toggle; the
+   .motion-off class is set by src/lib/motion.js): a calm, still site.
+   Smooth scrolling also switches off; see SmoothScrollProvider. */
+.motion-off *,
+.motion-off *::before,
+.motion-off *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }
 
 /* ---- Layout helper ------------------------------------------------------ */

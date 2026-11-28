@@ -10,6 +10,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { gsap, useGSAP } from '../../lib/gsap';
 import { useSmoothScroll } from '../../context/SmoothScrollProvider';
 import { markPreloaderDone, shouldShowPreloader } from '../../lib/preloader';
+import { motionQuery } from '../../lib/motion';
 import { preloader } from '../../data/content';
 import Starburst from '../ui/Starburst';
 import './Preloader.css';
@@ -49,7 +50,7 @@ export default function Preloader() {
       if (!visible) return undefined;
       const mm = gsap.matchMedia();
 
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
+      mm.add(motionQuery(), () => {
         const counter = { value: 0 };
         const tl = gsap.timeline({ onComplete: finish });
 

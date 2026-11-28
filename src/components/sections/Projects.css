@@ -368,16 +368,16 @@ a.project__link:hover {
 
 /* Desktop with motion: the picture is taller than its window so it can
    drift inside it; the placeholder text stays in the always-visible band. */
-@media (min-width: 62rem) and (prefers-reduced-motion: no-preference) {
-  .project__inner {
+@media (min-width: 62rem) {
+  :root:not(.motion-off) .project__inner {
     height: 125%;
   }
 
-  .project__ph-body {
+  :root:not(.motion-off) .project__ph-body {
     inset: 26% 0 21% 0;
   }
 
-  .project__star {
+  :root:not(.motion-off) .project__star {
     top: 4%;
   }
 }

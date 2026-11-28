@@ -12,15 +12,15 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap, ScrollTrigger, useGSAP } from '../../lib/gsap';
 import { useSmoothScroll } from '../../context/SmoothScrollProvider';
 import { onPreloaderDone } from '../../lib/preloader';
+import { isMotionOff, motionQuery } from '../../lib/motion';
 import ResumeButton from '../ui/ResumeButton';
+import { useMagnetic } from '../../hooks/useMagnetic';
 import { contact, contactSection, navbar, navLinks, profile } from '../../data/content';
 import './Navbar.css';
 
 const MOBILE_QUERY = '(max-width: 759.98px)';
 const TOP_ZONE = 8; // px from the top where the pill turns back into the hero bar
 const MENU_ID = 'site-menu';
-
-const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export default function Navbar() {
   const root = useRef(null);
@@ -35,6 +35,7 @@ export default function Navbar() {
   const [active, setActive] = useState(null);
   const [open, setOpen] = useState(false);
   const { scrollTo, stop, start } = useSmoothScroll();
+  useMagnetic(root);
 
   /* ---- Scroll: hero bar ↔ pill, hide on scroll down, active section ------ */
   useGSAP(
@@ -74,8 +75,10 @@ export default function Navbar() {
 
       // Entrance: fades in as the preloader hands over, in step with the hero intro.
       const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const items = '.navbar__inner > *';
+      mm.add(motionQuery(), () => {
+        // Real elements, not a selector: the callback below runs inside the
+        // preloader's GSAP context, where a selector would search the wrong place.
+        const items = gsap.utils.toArray('.navbar__inner > *', root.current);
         gsap.set(items, { opacity: 0, y: 14 });
         const off = onPreloaderDone(() => {
           gsap.to(items, { opacity: 1, y: 0, duration: 0.9, stagger: 0.06, delay: 1.25, ease: 'expo.out' });
@@ -118,7 +121,7 @@ export default function Navbar() {
       if (open) {
         menu.hidden = false;
         menu.querySelector('a')?.focus({ preventScroll: true });
-        if (prefersReducedMotion()) {
+        if (isMotionOff()) {
           gsap.set([menu, '.menu__link-inner', '.menu__footer'], { clearProps: 'all' });
           return;
         }
@@ -133,7 +136,7 @@ export default function Navbar() {
           )
           .fromTo('.menu__footer', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6 }, 0.55);
       } else if (!menu.hidden) {
-        if (prefersReducedMotion()) {
+        if (isMotionOff()) {
           menu.hidden = true;
           return;
         }
@@ -254,8 +257,9 @@ export default function Navbar() {
                     href={link.href}
                     onClick={(e) => onNav(e, link.href)}
                     aria-current={active === link.href ? 'true' : undefined}
+                    data-magnetic
                   >
-                    {link.label}
+                    <span data-magnetic-inner>{link.label}</span>
                   </a>
                 </li>
               ))}

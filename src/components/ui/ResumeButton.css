@@ -28,6 +28,12 @@
     color var(--dur-fast) var(--ease-out);
 }
 
+.resume-button__inner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
 .resume-button:hover {
   background: var(--_fg);
   color: var(--_bg);
@@ -56,9 +62,7 @@
 }
 
 /* Hover nudge (the click bounce is GSAP, on the svg, so they don't clash). */
-@media (prefers-reduced-motion: no-preference) {
-  .resume-button:hover .resume-button__icon,
-  .resume-button:focus-visible .resume-button__icon {
-    translate: 0 2px;
-  }
+:root:not(.motion-off) .resume-button:hover .resume-button__icon,
+:root:not(.motion-off) .resume-button:focus-visible .resume-button__icon {
+  translate: 0 2px;
 }

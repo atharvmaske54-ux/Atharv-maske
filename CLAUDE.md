@@ -22,7 +22,10 @@ real hex values (not var()), the same way src/components/sections/About.jsx does
 - ALL text, links, projects, skills live in src/data/content.js. Never hardcode content in components.
 - Import GSAP only from src/lib/gsap.js (ScrollTrigger, SplitText, useGSAP already registered).
 - Every animation uses useGSAP with { scope: ref } so it cleans up properly.
-- Wrap motion in gsap.matchMedia('(prefers-reduced-motion: no-preference)'). Color changes may run for everyone.
+- Wrap motion in gsap.matchMedia() with motionQuery() from src/lib/motion.js (it follows both the device's
+  reduced-motion setting and the footer "Animations: on / off" toggle). Use isMotionOff() for one-off checks and
+  the `.motion-off` class on <html> in CSS, never the prefers-reduced-motion media query directly.
+  Color changes may run for everyone.
 - Scroll programmatically only with useSmoothScroll().scrollTo() from src/context/SmoothScrollProvider.jsx.
   Use stop()/start() from the same hook to freeze scrolling (preloader, open menu).
 - One component per section in src/components/sections/ with its own CSS file (Name.jsx + Name.css).
