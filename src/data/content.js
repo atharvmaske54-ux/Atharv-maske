@@ -31,12 +31,15 @@ export const contact = {
 
 /* Labels for the Projects section ("Selected work"). */
 export const projectsSection = {
-  title: 'Selected work',
+  title: 'Selected work',       // heading read by screen readers
+  bigWord: 'Work',              // the big letters shown on screen, one per line
   techLabel: 'Built with',
   linksLabel: 'Links',
   comingSoon: 'Coming soon',
   inProgress: 'In progress',
   newTab: '(opens in a new tab)',
+  cursorView: 'View',           // cursor bubble on cards with a link
+  cursorSoon: 'Soon',           // cursor bubble on cards without a link yet
 };
 
 /* Projects
@@ -46,7 +49,10 @@ export const projectsSection = {
      import codenovaShot from '../assets/images/projects/codenova.webp';
      ...
      image: { src: codenovaShot, alt: 'CodeNova editor with the AI mentor panel open' },
-   A 4:3 image fits the frame best. Leave `image` out to keep the placeholder. */
+   The image is cropped to fill its frame (cards are tall or short), so keep
+   the important part near the middle. Leave `image` out to keep the placeholder.
+   Each card links to its first non-GitHub link (live site), or to GitHub if
+   that is the only link with a url. */
 export const projects = [
   {
     id: 'codenova',

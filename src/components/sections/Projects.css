@@ -1,88 +1,134 @@
 /* ==========================================================================
-   PROJECTS
-   No background of its own: it shows the page color (--bg), which is
-   already ivory after About. Black text, burnt orange accents.
-   Default = stacked cards (phone, tablet, reduced motion).
-   The "pinned" block at the bottom is the desktop stage.
+   PROJECTS (#work)
+   No background of its own: it shows the page color (--bg), already ivory
+   after About. Black text, burnt orange accents.
+   Default = phone/tablet 6-column grid. The 62rem block is the desktop grid
+   (keep in sync with DESKTOP in Projects.jsx).
    ========================================================================== */
 
-.projects {
+.work {
   position: relative;
   color: var(--fg);
-  padding-bottom: var(--space-2xl);
+  padding-block: var(--space-2xl);
 }
 
-/* ---- Header ------------------------------------------------------------- */
-.projects__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-s) var(--space-m);
+/* ---- W O R K ------------------------------------------------------------ */
+.work__heading {
   margin-bottom: var(--space-xl);
+  font-size: var(--step-hero);
+  color: var(--c-orange);
 }
 
-.projects__title {
-  font-size: var(--step-4);
+.work__letters {
+  display: flex;
 }
 
-.projects__count,
-.projects__progress {
-  display: none; /* only shown on the desktop stage */
+.work__letter {
+  display: block;
 }
 
-.projects__count {
-  max-width: none;
-  font-size: var(--step-1);
-  font-variant-numeric: tabular-nums;
+/* ---- Grid (phone / tablet) ---------------------------------------------- */
+.work__grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-xl) var(--space-s);
+  padding: 0;
+  list-style: none;
 }
 
-.projects__current {
-  color: var(--c-orange-ink);
-  font-weight: 700;
+/* ---- Card --------------------------------------------------------------- */
+.project {
+  position: relative;
 }
 
-.projects__progress {
-  flex-basis: 100%;
-  height: 2px;
-  background: rgb(16 16 16 / 0.16);
-  overflow: hidden;
+.project--linked {
+  cursor: pointer;
 }
 
-.projects__bar {
+.project__frame {
+  display: block;
+  padding: clamp(0.5rem, 1.2vw, 0.9rem);
+  border-radius: clamp(1.25rem, 2.5vw, 2rem);
+  background: var(--c-orange);
+  will-change: clip-path;
+}
+
+.project__window {
+  position: relative;
   display: block;
   height: 100%;
-  background: var(--c-orange);
-  transform-origin: 0 50%;
-  transform: scaleX(0.2);
+  overflow: hidden;
+  border-radius: clamp(0.8rem, 1.8vw, 1.4rem);
+  background: var(--c-black);
 }
 
-/* ---- Card list (stacked) ------------------------------------------------ */
-.projects__list {
-  display: grid;
-  gap: var(--space-2xl);
+.project__inner {
+  position: relative;
+  display: block;
+  height: 100%;
 }
 
-.project {
-  display: grid;
-  gap: var(--space-l);
+.project__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.project__visual {
-  order: -1; /* picture first on phones */
+.project__placeholder {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  color: var(--c-ivory);
 }
 
-/* ---- Text --------------------------------------------------------------- */
-.project__num {
-  margin-bottom: var(--space-s);
+.project__star {
+  position: absolute;
+  top: -8%;
+  right: -12%;
+  width: min(60%, 22rem);
+  color: var(--c-orange);
+}
+
+.project__ph-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-xs);
+  padding: clamp(1rem, 3vw, 2.25rem);
+}
+
+.project__ph-title {
+  max-width: 11ch;
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+.project__ph-tech {
   font-size: var(--step--1);
-  color: var(--c-orange-ink);
-  font-variant-numeric: tabular-nums;
+  color: rgb(230 213 189 / 0.72);
+}
+
+/* ---- Text under the picture --------------------------------------------- */
+.project__body {
+  padding-top: var(--space-m);
 }
 
 .project__title {
-  font-size: var(--step-4);
-  max-width: 12ch;
+  font-size: var(--step-3);
+}
+
+.project__title a {
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.project__title a:hover {
+  color: var(--c-orange-ink);
 }
 
 .project__subtitle {
@@ -90,8 +136,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-xs) var(--space-s);
-  margin-top: var(--space-s);
-  font-size: var(--step-1);
+  margin-top: var(--space-xs);
   font-weight: 700;
   color: var(--c-orange-ink);
 }
@@ -105,20 +150,6 @@
   font-weight: 400;
 }
 
-.project__desc {
-  margin-top: var(--space-s);
-  max-width: 46ch;
-}
-
-.project__label {
-  margin-top: var(--space-m);
-  margin-bottom: var(--space-xs);
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  line-height: var(--leading-body);
-  color: var(--c-orange-ink);
-}
-
 .project__tech,
 .project__links {
   display: flex;
@@ -126,6 +157,10 @@
   gap: var(--space-xs);
   padding: 0;
   list-style: none;
+}
+
+.project__tech {
+  margin-top: var(--space-s);
 }
 
 .project__tech li {
@@ -137,7 +172,7 @@
 
 .project__links {
   gap: var(--space-xs) var(--space-m);
-  margin-top: var(--space-m);
+  margin-top: var(--space-s);
 }
 
 .project__link {
@@ -170,143 +205,179 @@ a.project__link:hover {
   font-size: var(--step--1);
 }
 
-/* ---- Visual card -------------------------------------------------------- */
-.project__visual {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.project__frame {
-  container-type: inline-size;
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  padding: clamp(0.6rem, 1.6cqi, 1.1rem);
-  border-radius: clamp(1.25rem, 3vw, 2.25rem);
+/* ---- "View" cursor (mouse + desktop + motion only; JS adds .has-cursor) - */
+.work__cursor {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-nav);
+  width: 6rem;
+  height: 6rem;
+  place-items: center;
+  border-radius: 50%;
   background: var(--c-orange);
-  will-change: transform, opacity;
-}
-
-.project__image,
-.project__placeholder {
-  width: 100%;
-  height: 100%;
-  border-radius: clamp(0.8rem, 2vw, 1.5rem);
-}
-
-.project__image {
-  object-fit: cover;
-}
-
-.project__placeholder {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: var(--space-s);
-  padding: clamp(1rem, 5cqi, 2.5rem);
-  overflow: hidden;
-  background: var(--c-black);
   color: var(--c-ivory);
+  font-family: var(--font-mono);
+  font-size: var(--step-1);
+  font-weight: 700;
+  pointer-events: none;
 }
 
-.project__star {
-  position: absolute;
-  top: -12%;
-  right: -10%;
-  width: 52%;
-  color: var(--c-orange);
+.work__cursor > span {
+  grid-area: 1 / 1;
 }
 
-.project__ph-title {
-  position: relative;
-  max-width: 11ch;
-  font-family: var(--font-display);
-  font-size: min(var(--step-4), 11cqi);
-  line-height: var(--leading-tight);
-  text-wrap: balance;
+.work__cursor .work__cursor-soon,
+.work__cursor[data-label='soon'] .work__cursor-view {
+  visibility: hidden;
 }
 
-.project__ph-tech {
-  position: relative;
-  font-size: var(--step--1);
-  color: rgb(230 213 189 / 0.72);
+.work__cursor[data-label='soon'] .work__cursor-soon {
+  visibility: visible;
 }
 
-/* ---- Desktop stage (pinned) ---------------------------------------------
-   Same query as WIDE + MOTION in Projects.jsx. */
-@media (min-width: 64rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
-  .projects {
-    padding-bottom: 0;
+.has-cursor .work__cursor {
+  display: grid;
+}
+
+.has-cursor .project,
+.has-cursor .project a.project__frame,
+.has-cursor .project__title a {
+  cursor: none;
+}
+
+.has-cursor .project__links {
+  cursor: auto;
+}
+
+.has-cursor .project__links a {
+  cursor: pointer;
+}
+
+/* ---- Phone / tablet: full-width card, then a smaller offset one ---------- */
+@media (max-width: 61.99rem) {
+  .work__item:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
-  .projects__pin {
-    display: flex;
+  .work__item:nth-child(even) {
+    grid-column: 3 / -1;
+  }
+
+  .work__item:nth-child(odd) .project__frame {
+    aspect-ratio: 4 / 5;
+  }
+
+  .work__item:nth-child(even) .project__frame {
+    aspect-ratio: 1 / 1;
+  }
+
+  .work__item:nth-child(even) .project__ph-title {
+    font-size: var(--step-2);
+  }
+}
+
+@media (min-width: 40rem) and (max-width: 61.99rem) {
+  .work__item:nth-child(odd) .project__frame {
+    aspect-ratio: 16 / 11;
+  }
+
+  .work__item:nth-child(even) .project__frame {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ---- Desktop: asymmetric 12-column grid --------------------------------- */
+@media (min-width: 62rem) {
+  .work {
+    --letter-big: calc(var(--step-4) * 1.5);
+    --letter-small: var(--step-3);
+  }
+
+  .work__inner {
+    display: grid;
+    grid-template-columns: calc(var(--letter-big) * 1.1) minmax(0, 1fr);
+    gap: var(--gutter);
+    align-items: start;
+  }
+
+  .work__heading {
+    position: sticky;
+    top: var(--space-l);
+    margin-bottom: 0;
+    font-size: var(--letter-big);
+  }
+
+  .work__letters {
     flex-direction: column;
-    height: 100svh;
-    padding-block: var(--space-l);
   }
 
-  .projects__head {
-    margin-bottom: var(--space-m);
+  /* The row layout GSAP Flip animates to while you scroll. */
+  .work__heading.is-row {
+    font-size: var(--letter-small);
   }
 
-  .projects__title {
-    font-size: var(--step-3);
+  .work__heading.is-row .work__letters {
+    flex-direction: row;
   }
 
-  .projects__count,
-  .projects__progress {
-    display: block;
+  .work__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-2xl) var(--space-m);
   }
 
-  .projects__list {
-    flex: 1;
-    min-height: 0;
-    grid-template-rows: minmax(0, 1fr);
+  /* Repeating pattern of five: tall, short (bottom), tall centered,
+     short (bottom), tall. */
+  .work__item:nth-child(5n + 1) {
+    grid-column: 1 / 7;
+    --frame-h: 43rem;
   }
 
-  /* Every project shares one spot on the stage; GSAP swaps them. */
-  .project {
-    grid-area: 1 / 1;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: clamp(2.5rem, 5vw, 6rem);
-    align-items: center;
-    min-height: 0;
+  .work__item:nth-child(5n + 2) {
+    grid-column: 9 / 13;
+    align-self: end;
+    --frame-h: 27rem;
   }
 
-  .project:not(.is-active) {
-    pointer-events: none;
+  .work__item:nth-child(5n + 3) {
+    grid-column: 3 / 11;
+    --frame-h: 42rem;
   }
 
-  /* Hidden until GSAP brings them in (avoids a flash of stacked cards). */
-  .project:not(:first-child) .project__info,
-  .project:not(:first-child) .project__frame {
-    opacity: 0;
+  .work__item:nth-child(5n + 4) {
+    grid-column: 1 / 5;
+    align-self: end;
+    --frame-h: 27rem;
   }
 
-  .project__num {
-    display: none;
-  }
-
-  .project__visual {
-    order: 0;
-    height: 100%;
+  .work__item:nth-child(5n + 5) {
+    grid-column: 7 / 13;
+    --frame-h: 43rem;
   }
 
   .project__frame {
-    width: min(100%, calc((100svh - 13rem) * 4 / 3));
+    height: var(--frame-h);
   }
 
-  .project__title {
-    font-size: min(var(--step-4), 10svh);
+  .work__item:nth-child(5n + 2) .project__ph-title,
+  .work__item:nth-child(5n + 4) .project__ph-title {
+    font-size: var(--step-2);
   }
 }
 
-/* ---- Phone -------------------------------------------------------------- */
-@media (max-width: 760px) {
-  .project {
-    gap: var(--space-m);
+/* Desktop with motion: the picture is taller than its window so it can
+   drift inside it; the placeholder text stays in the always-visible band. */
+@media (min-width: 62rem) and (prefers-reduced-motion: no-preference) {
+  .project__inner {
+    height: 125%;
+  }
+
+  .project__ph-body {
+    inset: 26% 0 21% 0;
+  }
+
+  .project__star {
+    top: 4%;
   }
 }
